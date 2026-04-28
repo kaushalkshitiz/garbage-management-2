@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Illegal Dumping | GreenSweep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/report.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar toggle (CSS checkbox hack) ── -->
+  <input type="checkbox" id="sidebarToggle" class="sidebar-checkbox" />
+
+  <!-- Overlay -->
+  <label for="sidebarToggle" class="sidebar-overlay"></label>
+
+  <!-- Sliding Side Panel -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="material-symbols-outlined logo-icon">eco</span>
+        <strong>GreenSweep</strong>
+      </div>
+      <label for="sidebarToggle" class="sidebar-close">
+        <span class="material-symbols-outlined">close</span>
+      </label>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="./index.html">Home</a>
+      <a href="./awareness.html">Awareness</a>
+      <a href="report.html" class="active">Report</a>
+      <a href="./track.html">Track</a>
+      <a href="./admin.html">Admin</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-primary sidebar-signin">Sign In</button>
+    </div>
+  </div>
+
+  <!-- ── Top Bar ── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="./index.html" class="logo">
+        <span class="material-symbols-outlined logo-icon">eco</span>
+        <strong>GreenSweep</strong>
+      </a>
+      <nav class="desktop-nav">
+        <a href="./index.html">Home</a>
+        <a href="./awareness.html">Awareness</a>
+        <a href="report.html" class="active">Report</a>
+        <a href="./track.html">Track</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+    </div>
+
+    <!-- Desktop right -->
+    <div class="topbar-right desktop-right">
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" placeholder="Search…" />
+      </div>
+      <button class="icon-btn" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <img
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe6M9pdCWIqio17-dlBNmxBwpm3VLSpnxLX1-PM4KaxIiWKbSJPmCanWqqKcNCHA-_kvPQf4EbPNPRKw7ghSnTDsDxDGfj2qDYz2IElca12MUoj__VZFWvglbaf-jSd9K2TJEpt4Ohxug85SXvJ7SqO1OQk1baHYGxJi9qwJiujVYLgBsPDVEeZCfFZ5hd9l83v4HJpBCBjdkzIbSBsiQruYR-JzbKObOTH_SptI989eHJR5Ic-UuFCU60Siu22fPwP6rYr4dxIiGi"
+        alt="User" class="avatar"
+      />
+    </div>
+
+    <!-- Mobile: search + hamburger label -->
+    <div class="topbar-mobile-right">
+      <div class="search-box mobile-search">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" placeholder="Search…" />
+      </div>
+      <label for="sidebarToggle" class="hamburger">
+        <span class="material-symbols-outlined">menu</span>
+      </label>
+    </div>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="./index.html">Home</a>
+      <span class="material-symbols-outlined tiny">chevron_right</span>
+      <span>Report Illegal Dumping</span>
+    </div>
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+      <h1>Report Illegal Dumping</h1>
+      <p>Help us keep GreenSweep beautiful by pinpointing waste locations and providing details for our cleanup crews.</p>
+    </div>
+
+    <section class="card">
+      <form id="reportForm">
+        <input id="title" placeholder="Complaint title" required />
+        <textarea id="description" placeholder="Description" required></textarea>
+        <input id="location" placeholder="Location" required />
+        <select id="priority">
+          <option>Low</option>
+          <option selected>Medium</option>
+          <option>High</option>
+        </select>
+        <input id="imageUrl" placeholder="Image URL (optional)" />
+        <button type="submit" class="btn-submit">Submit API Report</button>
+      </form>
+      <p id="reportMessage"></p>
+    </section>
+
+    <!-- Report Grid -->
+    <div class="report-grid">
+
+      <!-- Left Column -->
+      <div class="left-col">
+
+        <!-- Incident Details -->
+        <section class="card">
+          <div class="card-section-title">
+            <span class="material-symbols-outlined green">description</span>
+            <h2>Incident Details</h2>
+          </div>
+
+          <div class="form-group">
+            <label>Waste Category</label>
+            <div class="select-wrap">
+              <select>
+                <option value="">Select waste type...</option>
+                <option value="construction">Construction Debris</option>
+                <option value="hazardous">Hazardous Waste / Chemicals</option>
+                <option value="furniture">Furniture / Large Appliances</option>
+                <option value="tires">Automotive / Tires</option>
+                <option value="trash">General Household Trash</option>
+              </select>
+              <span class="material-symbols-outlined select-icon">expand_more</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Detailed Description</label>
+            <textarea rows="5" placeholder="Tell us more about the size, type, or accessibility of the dumping..."></textarea>
+          </div>
+        </section>
+
+        <!-- Visual Evidence -->
+        <section class="card">
+          <div class="card-section-title">
+            <span class="material-symbols-outlined green">photo_camera</span>
+            <h2>Visual Evidence</h2>
+          </div>
+
+          <div class="upload-zone">
+            <div class="upload-icon">
+              <span class="material-symbols-outlined">upload_file</span>
+            </div>
+            <p class="upload-title">Upload photos of the waste</p>
+            <p class="upload-sub">Drag and drop or click to browse</p>
+            <p class="upload-note">Max 5 images. PNG, JPG formats allowed.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-col">
+
+        <!-- Location Map -->
+        <section class="card map-section">
+          <div class="map-card-header">
+            <div class="card-section-title">
+              <span class="material-symbols-outlined green">location_on</span>
+              <h2>Location</h2>
+            </div>
+            <span class="gps-badge">GPS Active</span>
+          </div>
+          <p class="map-desc">Drag the pin to the exact location of the dumping site.</p>
+
+          <div class="map-area">
+            <div class="map-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYzbDBwsKae5ETx0w4Q6M4ZnLrPvX-w6vpaehGZO11LJi57hxi8BrWXuvYgDcGvaD_COGQOEPABJDXwnbgMoj96weFKyHJJK-VVSE7tt-10cSzUw09cb3fnkE0_lbD4Q86-POBMO3k0en7sElLTg-0wj75GOG4aLA-ROsKxAjrflyF3hyssUNldhutIvpmmc6Wn-sIaeLZ6aG_8K-uotsg-i1SbjC5y0SGbcLF_RbxjSHEc2hTL0K_E2nZL9kyRVRf4hB0QTs03wE1');"></div>
+
+            <div class="map-pin-overlay">
+              <div class="map-pin-label">
+                <p class="pin-label-top">Selected Location</p>
+                <p class="pin-coords">37.7749° N, 122.4194° W</p>
+              </div>
+              <span class="material-symbols-outlined map-pin-icon">location_on</span>
+              <div class="pin-shadow"></div>
+            </div>
+
+            <div class="map-controls">
+              <button class="map-ctrl-btn"><span class="material-symbols-outlined">add</span></button>
+              <button class="map-ctrl-btn"><span class="material-symbols-outlined">remove</span></button>
+              <button class="map-ctrl-btn green-ctrl"><span class="material-symbols-outlined">my_location</span></button>
+            </div>
+          </div>
+
+          <div class="map-footer">
+            <span class="material-symbols-outlined muted">info</span>
+            <p>Your address will be automatically detected but can be adjusted manually if needed.</p>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="card">
+          <button class="btn-submit">
+            <span class="material-symbols-outlined">send</span>
+            Submit Final Report
+          </button>
+          <div class="action-row">
+            <button class="btn-draft">
+              <span class="material-symbols-outlined tiny">save</span> Save Draft
+            </button>
+            <button class="btn-cancel">Cancel</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Footer Bar -->
+    <div class="report-footer">
+      <div class="status-items">
+        <span class="status-item">
+          <span class="dot green-dot"></span> Reporting anonymously
+        </span>
+        <span class="status-item">
+          <span class="dot green-dot"></span> Auto-save: 2 min ago
+        </span>
+      </div>
+      <p class="muted-sm">© 2026 GreenSweep Environmental Services. All rights reserved.</p>
+    </div>
+  </main>
+  <script src="./js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaint Management Center | GreenSweep Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar toggle (CSS checkbox hack) ── -->
+  <input type="checkbox" id="sidebarToggle" class="sidebar-checkbox" />
+
+  <!-- Overlay -->
+  <label for="sidebarToggle" class="sidebar-overlay"></label>
+
+  <!-- Sliding Side Panel -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="material-symbols-outlined logo-icon">eco</span>
+        <strong>GreenSweep Admin</strong>
+      </div>
+      <label for="sidebarToggle" class="sidebar-close">
+        <span class="material-symbols-outlined">close</span>
+      </label>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="./index.html">Home</a>
+      <a href="./awareness.html">Awareness</a>
+      <a href="report.html">Report</a>
+      <a href="./track.html">Track</a>
+      <a href="./admin.html" class="active">Admin</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-primary sidebar-signin">Admin Profile</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <span class="material-symbols-outlined logo-icon">eco</span>
+        <strong>GreenSweep Admin</strong>
+      </div>
+      <nav class="desktop-nav">
+        <a href="./index.html">Home</a>
+        <a href="./awareness.html">Awareness</a>
+        <a href="report.html">Report</a>
+        <a href="./track.html">Track</a>
+        <a href="./admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+
+    <!-- Desktop right -->
+    <div class="topbar-right desktop-right">
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" placeholder="Search ID or Location" />
+      </div>
+      <button class="btn-primary">Admin Profile</button>
+      <img
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe6M9pdCWIqio17-dlBNmxBwpm3VLSpnxLX1-PM4KaxIiWKbSJPmCanWqqKcNCHA-_kvPQf4EbPNPRKw7ghSnTDsDxDGfj2qDYz2IElca12MUoj__VZFWvglbaf-jSd9K2TJEpt4Ohxug85SXvJ7SqO1OQk1baHYGxJi9qwJiujVYLgBsPDVEeZCfFZ5hd9l83v4HJpBCBjdkzIbSBsiQruYR-JzbKObOTH_SptI989eHJR5Ic-UuFCU60Siu22fPwP6rYr4dxIiGi"
+        alt="Admin"
+        class="avatar"
+      />
+    </div>
+
+    <!-- Mobile: search + hamburger label -->
+    <div class="topbar-mobile-right">
+      <div class="search-box mobile-search">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" placeholder="Search ID or Location" />
+      </div>
+      <label for="sidebarToggle" class="hamburger">
+        <span class="material-symbols-outlined">menu</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+      <div>
+        <h1>Complaint Management Center</h1>
+        <p>Review and resolve environmental reports submitted by citizens.</p>
+      </div>
+      <button class="btn-secondary">
+        <span class="material-symbols-outlined">download</span> Export Data
+      </button>
+    </div>
+
+    <section id="statsCards" class="page-heading"></section>
+
+    <!-- Filters & Tabs -->
+    <div class="filters-panel">
+      <div class="tabs">
+        <a href="#" class="tab">All Reports (248)</a>
+        <a href="#" class="tab active">Pending (42)</a>
+        <a href="#" class="tab">In Progress (15)</a>
+        <a href="#" class="tab">Resolved (191)</a>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn">
+          <span class="material-symbols-outlined green">priority_high</span>
+          High Urgency
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <button class="filter-btn">
+          <span class="material-symbols-outlined">delete</span>
+          Trash &amp; Litter
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <button class="filter-btn">
+          <span class="material-symbols-outlined">construction</span>
+          Infrastructure
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <button class="filter-btn">
+          <span class="material-symbols-outlined">calendar_today</span>
+          Last 7 Days
+        </button>
+      </div>
+    </div>
+
+    <!-- Complaint Grid -->
+    <div id="complaintsList" class="cards-grid"></div>
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDO25oGdiu17cB7iBfzSNQF98wTi7DUBjrAhIZkoTD6RqZ0ZlDeVo_vkgrDpCvqT93nuxiYVptS1eody_BbHqCCnSogMMGR4T2GI1_GsTrdS1jwiMo-ZlYs0AP8EIx0xQcKiPAWoker_P45HCf-pY1b7D8Co1Lf2LyCsSsm4JoleuioZ-KT37oWsm8Z_9eni70tt1znKR7ZoZNMW6waDI85wtZCTrgkre75SDKb2GIKjyGIKWQ0PKGuWoJVUQxREtbX8vVvgZZXy59H');"></div>
+          <span class="card-tag urgent">Urgent</span>
+          <span class="card-photos">
+            <span class="material-symbols-outlined tiny">photo_camera</span> 4 Photos
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Illegal Dumping - Oak St</h3>
+            <span class="card-id">#RE-2941</span>
+          </div>
+          <p>Large pile of construction debris and old furniture blocking the sidewalk near the park entrance.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 2 hours ago · June 24, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4215° N, 75.6972° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDR-pun-W2nWO4f_yMn4TPnYMWZUcCcTPd7wTiD5ys54zncMTtdX0kHyeIaDNF-16VMPRMXRazF4B8Mfp0nw06LFp4whlxSgDIOu9B28acDZG2mXkpi3KPWv5445Ftdc5zhIuMoFsoMy3y2q3ye6ZNFaSAQlBP31gGNjM0USneLUVVmrSR7MYLn6eykoEA6C_KgyMkzdTFGGxf6oIsAd6nttXGZzNyi64xPBN9aXl_1BfvAvzrRbcupNrNiV7cHbsoaC19KdRiUJxrU');"></div>
+          <span class="card-tag plain">Infrastructure</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Broken Streetlight - Main Ave</h3>
+            <span class="card-id">#RE-2938</span>
+          </div>
+          <p>Light pole #42 is flickering constantly and causing visibility issues at the intersection.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 5 hours ago · June 24, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4231° N, 75.6911° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASqT9NBHQxJ5Rzg7Xzgd0wcVJ_-z68UcC2QvcgzHag-xnCMBpL9t4TiwL8gDcb8vY4D0xhyQqlids7lTB-eW_Z1ooc2vteNYUAkxfl_13UHzmuO2jC0_4IIjhR7rDiqq1y8wamehe2Dbiu9oUebE-WzX0cTtqR3XOBxSbYp5l6RT_yrI_RoFkaqzUd3PrWsoaxfmP7qBpw8o9PJaRyAXmEiRJpYlQU-k7eh6uQqjOjiJxBlh0UqCAx_N8tyspisE1qXT98IkQZcfAg');"></div>
+          <span class="card-tag plain">Graffiti</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Graffiti - Central Park</h3>
+            <span class="card-id">#RE-2922</span>
+          </div>
+          <p>New graffiti tags discovered on several benches and the historical information plaque.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 1 day ago · June 23, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4198° N, 75.7003° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn229LpB1aJasis-W5BFo7X_i1apS7VtsKXBVW6QeqzIowjXwlmAMP7sQH_Hx6PquYh1bE-OF0iPBQ9T7ITck0Hiq7cX9sbVm63BdeUbLlkUc7U1PryvplCcnOQdf-w4LdniRUJZzeBuc7AjoJUEP5ppZILIJ6mKZY8XBelCrCzpquv10Szs2CAsGmq8_YwduHjP2Jt5oIEVfOyovOg27phNknCydsc8kTLtkRX3q-cxkfzeOiyAeQJ_oQHr5N99Gbj219LIxkpDsk');"></div>
+          <span class="card-tag plain">Sanitation</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Overflowing Bin - 5th St</h3>
+            <span class="card-id">#RE-2915</span>
+          </div>
+          <p>The public waste bin at the bus stop is completely full and trash is spilling onto the pavement.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 1 day ago · June 23, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4200° N, 75.6890° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRp03JL7Js5iqgHAorhLb2TWG31wTekz9dOGJWi-Vuwo-9S-epSPx4ixT8IBzZ6qbN2VUTYaQOjlKhKDwrAxUYGw20zjBU4tX_pZ65Eo1gdroprBctuNt3X2SmhWi7_gKi8QLGki6OJONGpTi65vmnUdsUqxGiJ0R_4Bbag-GoIUDJf7euifAOXIorn7uq1tdLNTmdFAlEOdDQk-l6HavxfErCQm06gB7I-JaZ72LuNB6jN6qjOLbIUxnYGU2Ub20I1B_7D3MU5YN_');"></div>
+          <span class="card-tag plain">Infrastructure</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Pothole - River Rd</h3>
+            <span class="card-id">#RE-2901</span>
+          </div>
+          <p>Dangerous pothole approximately 1ft deep on the northbound lane. Cars are swerving to avoid it.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 2 days ago · June 22, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4250° N, 75.6950° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="complaint-card">
+        <div class="card-image">
+          <div class="card-img-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtPKCxzn9jX-BJAtXDV7x2c5RJEirJft8_EoPrpckkjnCPZujd3obHZPkfbpdXCLm4_hxRrzPum167H1yli33OguTMY12U7qsBiKuBVNxZCvsrwYkfs8-GizHi6_mlNXTJr-Wq_hqV8mBi6kfXS97fxL9u6BAz_qjgHsKXkoVCQddtW59vgPI03p-jWYGMlPW5UyTt0rv8ehiOMfuLliRswDUz7YD4-Tm777Ldc99-2Cx4DV0VRnLbyLGS4IrIl9EXahoMvAoeRggs');"></div>
+          <span class="card-tag urgent">Critical</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>Water Leak - Sunset Blvd</h3>
+            <span class="card-id">#RE-2884</span>
+          </div>
+          <p>Main water pipe burst. Significant water flooding the street and sidewalk area. Urgent attention needed.</p>
+          <div class="card-meta">
+            <span><span class="material-symbols-outlined tiny">schedule</span> 3 days ago · June 21, 2024</span>
+            <span class="green-link"><span class="material-symbols-outlined tiny">location_on</span> 45.4180° N, 75.7050° W</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary full">Mark as Resolved</button>
+            <button class="btn-icon"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="page-btn">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span class="page-dots">...</span>
+      <button class="page-btn">12</button>
+      <button class="page-btn">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 GreenSweep Municipal Management System. All rights reserved.</p>
+  </footer>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>
